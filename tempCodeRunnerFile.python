@@ -1,0 +1,7 @@
+if __name__ == '__main__':
+    my_str = str(input())
+    my_str = my_str.strip().lower()
+
+
+
+        

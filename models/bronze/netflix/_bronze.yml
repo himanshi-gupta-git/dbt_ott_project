@@ -1,0 +1,56 @@
+
+version: 2
+
+sources:
+  - name: public
+    database: dbt_demo
+    schema: public
+    description: >
+      This is a OTT dataset which gives the information of when the Movies or TV series has been added
+    tables: 
+      - name: amazon_prime
+        description: this is a bronze dataset of amazon_prime
+        
+        
+      - name: disney_plus
+        description: this is a bronze dataset of disney_plus
+        
+      - name: hulu_titles
+        description: this is a bronze dataset of hulu_titles
+        
+          
+
+models:
+  - name: bronze_amazon_prime
+    description: "A Amazon Prime OTT dbt model"
+    columns:  
+      - name: show_id
+        description: "The primary key for this table"
+        tests:
+          - unique
+          - not_null
+      - name: show_type
+        description: "{{ doc('show_type')}}"
+        tests:
+          - accepted_values:
+              values: ['Movie', 'TV Show', 'short_movie'] 
+              
+
+  - name: bronze_disney_plus
+    description: "A disney_plus OTT dbt model" 
+    columns:  
+      - name: show_id
+        description: "The primary key for this table"
+        tests:
+          - unique
+          - not_null
+          
+  - name: bronze_hulu_titles
+    description: "A hulu_titles OTT dbt model"
+    columns:  
+      - name: show_id
+        description: "The primary key for this table"
+        tests:
+          - unique
+          - not_null
+      

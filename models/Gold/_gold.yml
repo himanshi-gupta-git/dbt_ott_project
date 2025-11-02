@@ -1,0 +1,15 @@
+version: 2
+
+models: 
+  - name: gold_average_show_time
+    description: "It shows average movie time in minutes"
+  
+  - name: gold_shows_added_per_year
+    description: "It is the count of shows added per year"
+
+  - name: gold_shows_per_country
+    description: "It is count of shows added by each country"
+
+  - name: shows_per_genre
+    description: "It is count of shows in each genre"
+
